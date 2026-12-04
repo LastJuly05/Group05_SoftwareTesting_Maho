@@ -1,24 +1,14 @@
+import { randomUUID } from 'node:crypto';
 import { test, expect, Page } from '@playwright/test';
-
-const ADMIN_URL = 'https://demo.mahocommerce.com/admin2941834';
-const USERNAME = 'demo';
-const PASSWORD = 'demo1234demo1234';
-
-async function login(page: Page) {
-  await page.goto(ADMIN_URL);
-  await page.locator('input[name="login[username]"]').fill(USERNAME);
-  await page.locator('input[name="login[password]"]').fill(PASSWORD);
-  await page.locator('input[name="login[password]"]').press('Enter');
-  await expect(page.getByRole('link', { name: 'Dashboard' }).first()).toBeVisible();
-}
+import { loginAsAdmin } from './admin-auth';
 
 async function closeIncomingMessage(page: Page) {
-  const popup = page.getByText('Incoming Message');
-  try {
-    await popup.waitFor({ state: 'visible', timeout: 4000 });
-    await page.locator('dialog, [role="dialog"], .message-popup').getByRole('button', { name: /close|×|✕/i }).first().click();
-  } catch {
-    await page.keyboard.press('Escape');
+  const popup = page.getByText('Incoming Message', { exact: true });
+  if (await popup.isVisible()) {
+    const closeButton = page.locator('dialog, [role="dialog"], .message-popup')
+      .getByRole('button', { name: /close|×|✕/i }).first();
+    if (await closeButton.isVisible()) await closeButton.click();
+    else await page.keyboard.press('Escape');
   }
 }
 
@@ -27,7 +17,7 @@ async function goToCmsPages(page: Page) {
   await cms.hover();
   await cms.click();
   const pagesLink = page.getByRole('link', { name: 'Pages', exact: true }).first();
-  if (!(await pagesLink.isVisible().catch(() => false))) await cms.hover();
+  if (!(await pagesLink.isVisible())) await cms.hover();
   await pagesLink.click();
   await expect(page.getByRole('heading', { name: 'Manage Pages' })).toBeVisible();
 }
@@ -54,7 +44,7 @@ async function fillContent(page: Page, text = 'Noi dung test tu dong') {
   }
 
   const editable = page.locator('[contenteditable="true"]').first();
-  if ((await editable.count()) && (await editable.isVisible().catch(() => false))) {
+  if ((await editable.count()) && (await editable.isVisible())) {
     await editable.click();
     await editable.fill(text);
     return;
@@ -74,7 +64,7 @@ async function expectSaved(page: Page) {
     await expect(ok.first()).toBeVisible({ timeout: 15000 });
   } catch (e) {
     const msgs = await page.locator('.messages, [role="alert"], .error-msg, .notice-msg, [class*="msg"]').allInnerTexts();
-    const invalid = await page.locator('.validation-advice, .required-entry, :invalid').allInnerTexts().catch(() => []);
+    const invalid = await page.locator('.validation-advice, .required-entry, :invalid').allInnerTexts();
     console.log('URL sau khi Save:', page.url());
     console.log('Thông báo trên trang:', msgs);
     console.log('Field không hợp lệ:', invalid);
@@ -82,7 +72,8 @@ async function expectSaved(page: Page) {
   }
 }
 
-const uniqueTitle = (prefix = 'QA Page') => `${prefix} ${Date.now()}`;
+const uniqueId = () => `${Date.now()}-${randomUUID()}`;
+const uniqueTitle = (prefix = 'QA Page') => `${prefix} ${uniqueId()}`;
 
 const titleInput = (p: Page) => p.locator('input[name="title"]').first();
 const urlKeyInput = (p: Page) => p.locator('input[name="identifier"]').first();
@@ -93,7 +84,7 @@ const gridPager = (p: Page) => p.locator('#cmsPageGrid td.pager');
 
 test.describe('Maho Admin - CMS > Pages', () => {
   test.beforeEach(async ({ page }) => {
-    await login(page);
+    await loginAsAdmin(page);
     await closeIncomingMessage(page);
     await goToCmsPages(page);
   });
@@ -263,7 +254,7 @@ test.describe('Maho Admin - CMS > Pages', () => {
     test('TC25 - Tạo page thành công với dữ liệu hợp lệ', async ({ page }) => {
       const title = uniqueTitle();
       await titleInput(page).fill(title);
-      await urlKeyInput(page).fill(`qa-page-${Date.now()}`);
+      await urlKeyInput(page).fill(`qa-page-${uniqueId()}`);
       await page.locator('select[name="stores[]"]').selectOption({ label: 'All Store Views' });
 
       await fillContent(page);
@@ -278,7 +269,7 @@ test.describe('Maho Admin - CMS > Pages', () => {
 
     test('TC26 - Save and Continue ở lại trang edit', async ({ page }) => {
       await titleInput(page).fill(uniqueTitle('QA Continue'));
-      await urlKeyInput(page).fill(`qa-continue-${Date.now()}`);
+      await urlKeyInput(page).fill(`qa-continue-${uniqueId()}`);
       await page.locator('select[name="stores[]"]').selectOption({ label: 'All Store Views' });
 
       await fillContent(page);
@@ -292,7 +283,7 @@ test.describe('Maho Admin - CMS > Pages', () => {
     test('TC27 - Tạo page với đủ Content, Meta Data', async ({ page }) => {
       const title = uniqueTitle('QA Full');
       await titleInput(page).fill(title);
-      await urlKeyInput(page).fill(`qa-full-${Date.now()}`);
+      await urlKeyInput(page).fill(`qa-full-${uniqueId()}`);
       await page.locator('select[name="stores[]"]').selectOption({ label: 'All Store Views' });
 
       await fillContent(page, 'Noi dung day du de test');
