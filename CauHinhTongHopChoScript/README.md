@@ -27,8 +27,8 @@ Project tổng hợp toàn bộ script Automation Test **ASM8** và **ASM9 (Defe
 ## Cách mở và chạy trên Katalon Studio 11.7.0
 
 1. Mở **Katalon Studio**.
-2. Chọn **File → Open Project**, trỏ tới file:
-   `Group05_Maho.prj` trong thư mục `katalon_maho_group05`.
+2. Chọn **File → Open Project**, trỏ tới thư mục:
+   `CauHinhTongHopChoScript` (chứa file `Group05_Maho.prj`).
 3. (Tuỳ chọn) Kiểm tra URL/tài khoản trong **Profiles → default** (`ADMIN_URL`, `ADMIN_USER`, `ADMIN_PASS`).
 4. Mở `Test Suites/TS_Group05_All` (hoặc Test Suite của từng thành viên), chọn trình duyệt **Chrome** trên thanh Run rồi bấm **Run**.
 5. Xem kết quả chi tiết:
