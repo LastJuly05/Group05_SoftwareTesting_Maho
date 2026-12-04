@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>23130141 - Nguyen Tuan Kha - ASM8 (Catalog &amp; Cart Price Rules - 28 TCs)</description>
+   <name>TC_ASM8_PriceRules</name>
+   <tag>Group05,MahoCommerce</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>ba6d6517-2498-4e46-bcd6-7677f8d4cda2</testCaseGuid>
+</TestCaseEntity>

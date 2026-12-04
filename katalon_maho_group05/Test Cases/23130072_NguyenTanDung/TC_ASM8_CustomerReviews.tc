@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>23130072 - Nguyen Tan Dung - ASM8 (Customer Reviews - 29 TCs)</description>
+   <name>TC_ASM8_CustomerReviews</name>
+   <tag>Group05,MahoCommerce</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>1922a252-e193-4162-90f2-0e16bfde9030</testCaseGuid>
+</TestCaseEntity>

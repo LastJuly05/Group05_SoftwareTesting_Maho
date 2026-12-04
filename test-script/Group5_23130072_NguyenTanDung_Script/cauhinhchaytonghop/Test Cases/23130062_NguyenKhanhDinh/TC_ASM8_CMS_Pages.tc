@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>23130062 - Nguyen Khanh Dinh - ASM8 CN1 (CMS Pages - 28 TCs)</description>
+   <name>TC_ASM8_CMS_Pages</name>
+   <tag>Group05,MahoCommerce</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>d838c342-a0c5-49c3-adfb-c708e5f53e16</testCaseGuid>
+</TestCaseEntity>

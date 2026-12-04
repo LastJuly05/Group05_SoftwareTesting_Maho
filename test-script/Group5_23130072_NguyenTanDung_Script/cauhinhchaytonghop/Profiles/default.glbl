@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalVariableEntities>
+   <description>Default execution profile for Group 05 MahoCommerce</description>
+   <name>default</name>
+   <tag></tag>
+   <defaultProfile>true</defaultProfile>
+   <GlobalVariableEntity>
+      <description>MahoCommerce Admin URL</description>
+      <initValue>'https://demo.mahocommerce.com/admin2941834/'</initValue>
+      <name>ADMIN_URL</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>MahoCommerce Admin Username</description>
+      <initValue>'demo'</initValue>
+      <name>ADMIN_USER</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>MahoCommerce Admin Password</description>
+      <initValue>'demo1234demo1234'</initValue>
+      <name>ADMIN_PASS</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Base timeout in seconds</description>
+      <initValue>15</initValue>
+      <name>TIMEOUT_SEC</name>
+   </GlobalVariableEntity>
+</GlobalVariableEntities>
+

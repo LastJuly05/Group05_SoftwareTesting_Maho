@@ -47,25 +47,31 @@ Website cần tài khoản và quyền truy cập phù hợp để chạy các k
 ```text
 Group05_SoftwareTesting_Maho/
 ├── README.md
-├── automation-plan/
-│   └── README.md                 # Kế hoạch automation và phân công chức năng
-├── test-cases/
-│   ├── Group05_MahoCommerce/     # Test case chung của toàn nhóm
+├── cauhinhchaytonghop/                           # Project Katalon Studio tổng hợp cả 5 thành viên (ASM8 & ASM9)
+│   ├── Group05_Maho.prj
+│   ├── Include/scripts/groovy/maho/MahoHelper.groovy
+│   ├── Test Cases/
+│   └── Test Suites/TS_Group05_All.ts
+├── test-cases/                                   # Tài liệu Test Case (.xlsx), README và report của nhóm
+│   ├── Group05_MahoCommerce/                     # Test case chung của toàn nhóm
 │   ├── Group05_23130270_LuongHoaiSang/
 │   ├── Group05_23130062_NguyenKhanhDinh/
 │   ├── Group05_23130141_NguyenTuanKha/
 │   ├── Group05_23130072_NguyenTanDung/
 │   └── Group05_23130035_DoanHuyCuong/
-└── test-script/
-    └── 23130141_NguyenTuanKha/   # Python/pytest test script và fixture
+└── test-script/                                  # Automation script gốc của từng thành viên
+    ├── Group5_23130270_LuongHoaiSang_Script/     # Katalon Groovy (.groovy)
+    ├── Group5_23130035_DoanHuyCuong_Script/      # Groovy ASM7 + Playwright TS (ASM8)
+    ├── Group5_23130062_NguyenKhanhDinh_Script/   # Groovy ASM7 + Playwright TS (CN1..CN3)
+    ├── Group5_23130072_NguyenTanDung_Script/     # Playwright JS (.spec.js)
+    └── Group5_23130141_NguyenTuanKha_Script/     # Python / pytest-playwright (.py)
 ```
 
-Thư mục mỗi thành viên thường có:
+Thư mục mỗi thành viên:
 
-- File Excel chứa test case.
-- Script automation (`.groovy`, `.js`, `.ts` hoặc `.py`).
-- File `README.md` mô tả phạm vi test của thành viên.
-- Report HTML và thư mục screenshots/test-results khi đã được sinh ra.
+- `test-cases/Group05_<MSSV>_<HoTen>/`: File Excel test case (`.xlsx`), `README.md` và HTML report.
+- `test-script/Group5_<MSSV>_<HoTen>_Script/`: Toàn bộ source code script automation (`.groovy`, `.js`, `.ts`, `.py`) của thành viên đó.
+- `cauhinhchaytonghop/`: Bộ tổng hợp chạy chung toàn nhóm trên **Katalon Studio** (`TS_Group05_All`).
 
 ## Hướng dẫn cài đặt và cấu hình
 
@@ -91,7 +97,7 @@ git checkout dev
 Cài đặt cho từng thư mục có `package.json`:
 
 ```bash
-cd test-cases/Group05_23130072_NguyenTanDung
+cd test-script/Group5_23130072_NguyenTanDung_Script
 npm install
 npx playwright install chromium
 ```
@@ -99,7 +105,7 @@ npx playwright install chromium
 Hoặc với bộ Playwright của Đoàn Huy Cường:
 
 ```bash
-cd test-cases/Group05_23130035_DoanHuyCuong/23130035_DoanHuyCuong_ASM8
+cd test-script/Group5_23130035_DoanHuyCuong_Script/23130035_DoanHuyCuong_ASM8
 npm install
 npx playwright install chromium
 ```
@@ -107,7 +113,7 @@ npx playwright install chromium
 ### Cài đặt Python và pytest
 
 ```bash
-cd test-script/23130141_NguyenTuanKha
+cd test-script/Group5_23130141_NguyenTuanKha_Script
 python -m pip install pytest pytest-playwright pytest-html
 python -m playwright install chromium
 ```
@@ -123,10 +129,10 @@ python -m playwright install chromium
 
 ### Nguyễn Tấn Dũng
 
-Thư mục: `test-cases/Group05_23130072_NguyenTanDung`
+Thư mục: `test-script/Group5_23130072_NguyenTanDung_Script`
 
 ```bash
-cd test-cases/Group05_23130072_NguyenTanDung
+cd test-script/Group5_23130072_NguyenTanDung_Script
 npm install
 npx playwright install chromium
 npx playwright test
@@ -146,10 +152,10 @@ npx playwright show-report
 
 ### Đoàn Huy Cường
 
-Thư mục: `test-cases/Group05_23130035_DoanHuyCuong/23130035_DoanHuyCuong_ASM8`
+Thư mục: `test-script/Group5_23130035_DoanHuyCuong_Script/23130035_DoanHuyCuong_ASM8`
 
 ```bash
-cd test-cases/Group05_23130035_DoanHuyCuong/23130035_DoanHuyCuong_ASM8
+cd test-script/Group5_23130035_DoanHuyCuong_Script/23130035_DoanHuyCuong_ASM8
 npm install
 npx playwright install chromium
 npx playwright test
@@ -165,10 +171,10 @@ npx playwright test tests/products.spec.ts
 
 ### Nguyễn Tuấn Kha
 
-Thư mục: `test-script/23130141_NguyenTuanKha`
+Thư mục: `test-script/Group5_23130141_NguyenTuanKha_Script`
 
 ```bash
-cd test-script/23130141_NguyenTuanKha
+cd test-script/Group5_23130141_NguyenTuanKha_Script
 python -m pytest -v --html=report.html --self-contained-html
 ```
 
@@ -180,17 +186,15 @@ python -m pytest -v 23130141_NguyenTuanKha_test.py --html=report.html --self-con
 
 ### Lương Hoài Sang
 
-Thư mục: `test-cases/Group05_23130270_LuongHoaiSang`
+Thư mục: `test-script/Group5_23130270_LuongHoaiSang_Script` (và bản tổng hợp trong `cauhinhchaytonghop/`)
 
 Import các file `.groovy` vào Katalon Studio:
 
 1. Mở Katalon Studio.
-2. Chọn **File → Open Project** hoặc tạo project mới.
-3. Import hoặc mở file `23130270_LuongHoaiSang_ASM7.groovy`, `23130270_LuongHoaiSang_ASM8.groovy` hoặc `23130270_LuongHoaiSang_ASM9.groovy`.
-4. Cập nhật WebDriver và URL test trong script.
-5. Nhấn **Run** để chạy test case.
+2. Chọn **File → Open Project**, chọn thư mục `cauhinhchaytonghop`.
+3. Chạy `Test Suites/TS_Group05_All` hoặc `Test Suites/TS_23130270_LuongHoaiSang`.
 
-Các script chính:
+Các script gốc:
 
 - `23130270_LuongHoaiSang_ASM7.groovy`
 - `23130270_LuongHoaiSang_ASM8.groovy`
@@ -198,41 +202,31 @@ Các script chính:
 
 ### Nguyễn Khánh Dinh
 
-Thư mục: `test-cases/Group05_23130062_NguyenKhanhDinh`
+Thư mục: `test-script/Group5_23130062_NguyenKhanhDinh_Script`
 
-- Script Groovy: import `23130062_NguyenKhanhDinh_ASM7.groovy` vào Katalon Studio rồi chạy từ Katalon.
-- Playwright: nếu bộ Playwright được mở riêng trong IDE/terminal, chạy các file `CN1.spec.ts`, `CN2.spec.ts`, `CN3.spec.ts` bằng lệnh:
-
-```bash
-npx playwright test CN1.spec.ts
-npx playwright test CN2.spec.ts
-npx playwright test CN3.spec.ts
-```
+- Script Groovy: `23130062_NguyenKhanhDinh_ASM7.groovy`.
+- Playwright: `CN1.spec.ts`, `CN2.spec.ts`, `CN3.spec.ts` (đã chuyển đổi đầy đủ sang Katalon Groovy trong `cauhinhchaytonghop/`).
 
 ## Hướng dẫn chạy toàn bộ Test Suite
 
-Repository hiện chưa có một command duy nhất chạy đồng thời tất cả Playwright, pytest và Groovy/Katalon, vì mỗi công cụ nằm ở project hoặc thư mục riêng.
+### Chạy tập trung toàn nhóm bằng Katalon Studio (`cauhinhchaytonghop/`)
 
-### Chạy toàn bộ Playwright
+1. Mở **Katalon Studio** → **File → Open Project** → chọn thư mục `cauhinhchaytonghop`.
+2. Mở `Test Suites/TS_Group05_All` → chọn **Chrome** → bấm **Run**.
+3. Xem kết quả tại `cauhinhchaytonghop/Evidence/LIVE_REPORT.html` và tab **Reports**.
 
-```bash
-cd test-cases/Group05_23130072_NguyenTanDung
-npx playwright test
-
-cd ../Group05_23130035_DoanHuyCuong/23130035_DoanHuyCuong_ASM8
-npx playwright test
-```
-
-### Chạy toàn bộ pytest
+### Chạy riêng từng công cụ gốc
 
 ```bash
-cd test-script/23130141_NguyenTuanKha
+cd test-script/Group5_23130072_NguyenTanDung_Script
+npx playwright test
+
+cd ../Group5_23130035_DoanHuyCuong_Script/23130035_DoanHuyCuong_ASM8
+npx playwright test
+
+cd ../../Group5_23130141_NguyenTuanKha_Script
 python -m pytest -v --html=report.html --self-contained-html
 ```
-
-### Chạy Groovy/Katalon
-
-Mở từng project/test suite trong Katalon Studio, sau đó chạy từng suite hoặc dùng cấu hình batch/CLI của Katalon nếu đã có license hoặc Katalon runtime engine.
 
 ## Hướng dẫn xem Test Reports và Screenshots
 
