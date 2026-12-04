@@ -1,24 +1,14 @@
+import { randomUUID } from 'node:crypto';
 import { test, expect, Page } from '@playwright/test';
-
-const ADMIN_URL = 'https://demo.mahocommerce.com/admin2941834';
-const USERNAME = 'demo';
-const PASSWORD = 'demo1234demo1234';
-
-async function login(page: Page) {
-  await page.goto(ADMIN_URL);
-  await page.locator('input[name="login[username]"]').fill(USERNAME);
-  await page.locator('input[name="login[password]"]').fill(PASSWORD);
-  await page.locator('input[name="login[password]"]').press('Enter');
-  await expect(page.getByRole('link', { name: 'Dashboard' }).first()).toBeVisible();
-}
+import { loginAsAdmin } from './admin-auth';
 
 async function closeIncomingMessage(page: Page) {
-  const popup = page.getByText('Incoming Message');
-  try {
-    await popup.waitFor({ state: 'visible', timeout: 4000 });
-    await page.locator('dialog, [role="dialog"], .message-popup').getByRole('button', { name: /close|×|✕/i }).first().click();
-  } catch {
-    await page.keyboard.press('Escape');
+  const popup = page.getByText('Incoming Message', { exact: true });
+  if (await popup.isVisible()) {
+    const closeButton = page.locator('dialog, [role="dialog"], .message-popup')
+      .getByRole('button', { name: /close|×|✕/i }).first();
+    if (await closeButton.isVisible()) await closeButton.click();
+    else await page.keyboard.press('Escape');
   }
 }
 
@@ -26,7 +16,7 @@ async function goToSearchTerms(page: Page) {
   const catalog = page.getByRole('link', { name: 'Catalog', exact: true });
   await catalog.hover();
   const link = page.getByRole('link', { name: 'Search Terms', exact: true }).first();
-  if (!(await link.isVisible().catch(() => false))) await catalog.hover();
+  if (!(await link.isVisible())) await catalog.hover();
   await link.click();
   await expect(page.getByRole('heading', { name: 'Search', exact: true })).toBeVisible();
   await expect(gridRows(page).first()).toBeVisible();
@@ -40,7 +30,8 @@ async function openAddSearch(page: Page) {
 async function selectFirstStore(page: Page) {
   const select = page.locator('select[name="store_id"]');
   const value = await select.locator('option:not([value=""])').first().getAttribute('value');
-  await select.selectOption(value!);
+  if (!value) throw new Error('No selectable store is available for the search term.');
+  await select.selectOption(value);
 }
 
 async function expectSaved(page: Page) {
@@ -49,7 +40,7 @@ async function expectSaved(page: Page) {
     await expect(ok.first()).toBeVisible({ timeout: 15000 });
   } catch (e) {
     const msgs = await page.locator('.messages, [role="alert"], .error-msg, .notice-msg, [class*="msg"]').allInnerTexts();
-    const invalid = await page.locator('.validation-advice, .required-entry, :invalid').allInnerTexts().catch(() => []);
+    const invalid = await page.locator('.validation-advice, .required-entry, :invalid').allInnerTexts();
     console.log('URL sau khi Save:', page.url());
     console.log('Thông báo trên trang:', msgs);
     console.log('Field không hợp lệ:', invalid);
@@ -59,7 +50,6 @@ async function expectSaved(page: Page) {
 
 async function applyFilter(page: Page) {
   await page.getByRole('button', { name: 'Search', exact: true }).click();
-  await page.waitForLoadState('networkidle');
 }
 
 async function createTerm(page: Page, query: string, options: { synonym?: string; redirect?: string; display?: 'Yes' | 'No' } = {}) {
@@ -84,7 +74,7 @@ async function openEditFirstRow(page: Page) {
   await expect(page.getByRole('heading', { name: /Edit Search/ })).toBeVisible();
 }
 
-const uniqueQuery = (prefix = 'qa term') => `${prefix} ${Date.now()}`;
+const uniqueQuery = (prefix = 'qa term') => `${prefix} ${Date.now()}-${randomUUID()}`;
 
 const queryInput = (p: Page) => p.locator('input[name="query_text"]');
 const gridQueryFilter = (p: Page) => p.locator('#catalog_search_grid input[name="search_query"]');
@@ -95,7 +85,7 @@ const columnTexts = async (p: Page, index: number) =>
 
 test.describe('Maho Admin - Catalog > Search Terms', () => {
   test.beforeEach(async ({ page }) => {
-    await login(page);
+    await loginAsAdmin(page);
     await closeIncomingMessage(page);
     await goToSearchTerms(page);
   });
