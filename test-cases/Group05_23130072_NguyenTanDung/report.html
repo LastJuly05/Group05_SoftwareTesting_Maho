@@ -5,37 +5,268 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:6p
 th{background:#333;color:#fff}tr.passed .s{color:#0a7d2c;font-weight:700}tr.failed{background:#fdecea}tr.failed .s{color:#c62828;font-weight:700}
 pre{white-space:pre-wrap;margin:0;font-size:12px}</style></head><body>
 <h1>Maho Commerce Demo - Automation Test Report</h1>
-<div>Tester: Nguyễn Tấn Dũng (23130072) – Nhóm 5 | Công cụ: Playwright | Ngày chạy: 03:39:14 6/11/2026 | Thời gian: 7.9 phút</div>
-<div class="sum"><div class="box" style="background:#555">Tổng: 10</div><div class="box" style="background:#2e7d32">Passed: 10</div>
+<div>Tester: Nguyễn Tấn Dũng (23130072) – Nhóm 5 | Công cụ: Playwright | Ngày chạy: 14:58:14 4/12/2026 | Thời gian: 17.6 phút</div>
+<div class="sum"><div class="box" style="background:#555">Tổng: 87</div><div class="box" style="background:#2e7d32">Passed: 87</div>
 <div class="box" style="background:#c62828">Failed: 0</div><div class="box" style="background:#f9a825">Skipped: 0</div></div>
 <table><tr><th>#</th><th>ID</th><th>Test case</th><th>Kết quả</th><th>Thời gian</th><th>Chi tiết lỗi</th></tr>
-<tr class="passed"><td>1</td><td><b>NSL-29</b></td><td>Lọc danh sách theo Subject có kết quả</td>
+<tr class="passed"><td>1</td><td><b>CGR-1</b></td><td>Kiểm tra hiển thị trang danh sách Customer Groups</td>
+<td class="s">PASSED</td><td>6.8s</td>
+<td></td></tr>
+<tr class="passed"><td>2</td><td><b>CGR-2</b></td><td>Kiểm tra hiển thị form Add New Customer Group</td>
+<td class="s">PASSED</td><td>6.5s</td>
+<td></td></tr>
+<tr class="passed"><td>3</td><td><b>CGR-3</b></td><td>Thêm nhóm khách hàng với dữ liệu hợp lệ</td>
 <td class="s">PASSED</td><td>8.3s</td>
 <td></td></tr>
-<tr class="passed"><td>2</td><td><b>NSL-29</b></td><td>Lọc danh sách theo Subject có kết quả</td>
-<td class="s">PASSED</td><td>7.8s</td>
+<tr class="passed"><td>4</td><td><b>CGR-4</b></td><td>Thêm nhóm có ký tự đặc biệt cho phép trong tên</td>
+<td class="s">PASSED</td><td>10.8s</td>
 <td></td></tr>
-<tr class="passed"><td>3</td><td><b>NSL-29</b></td><td>Lọc danh sách theo Subject có kết quả</td>
-<td class="s">PASSED</td><td>8.3s</td>
+<tr class="passed"><td>5</td><td><b>CGR-5</b></td><td>Thêm nhóm khi để trống Group Name</td>
+<td class="s">PASSED</td><td>6.1s</td>
 <td></td></tr>
-<tr class="passed"><td>4</td><td><b>NSL-29</b></td><td>Lọc danh sách theo Subject có kết quả</td>
-<td class="s">PASSED</td><td>7.8s</td>
+<tr class="passed"><td>6</td><td><b>CGR-6</b></td><td>Thêm nhóm khi Group Name chỉ chứa khoảng trắng</td>
+<td class="s">PASSED</td><td>5.2s</td>
 <td></td></tr>
-<tr class="passed"><td>5</td><td><b>NSL-29</b></td><td>Lọc danh sách theo Subject có kết quả</td>
+<tr class="passed"><td>7</td><td><b>CGR-7</b></td><td>Thêm nhóm với Group Name đúng 32 ký tự (giá trị biên)</td>
+<td class="s">PASSED</td><td>9.9s</td>
+<td></td></tr>
+<tr class="passed"><td>8</td><td><b>CGR-8</b></td><td>Thêm nhóm với Group Name 33 ký tự (vượt giá trị biên)</td>
+<td class="s">PASSED</td><td>6.7s</td>
+<td></td></tr>
+<tr class="passed"><td>9</td><td><b>CGR-9</b></td><td>Thêm nhóm trùng tên với nhóm đã có</td>
+<td class="s">PASSED</td><td>9.0s</td>
+<td></td></tr>
+<tr class="passed"><td>10</td><td><b>CGR-10</b></td><td>Bấm nút Back khi đang thêm nhóm</td>
+<td class="s">PASSED</td><td>7.4s</td>
+<td></td></tr>
+<tr class="passed"><td>11</td><td><b>CGR-11</b></td><td>Mở form sửa nhóm từ danh sách</td>
+<td class="s">PASSED</td><td>6.9s</td>
+<td></td></tr>
+<tr class="passed"><td>12</td><td><b>CGR-12</b></td><td>Sửa Group Name và lưu</td>
+<td class="s">PASSED</td><td>14.8s</td>
+<td></td></tr>
+<tr class="passed"><td>13</td><td><b>CGR-13</b></td><td>Sửa nhóm nhưng xóa trống Group Name</td>
 <td class="s">PASSED</td><td>8.8s</td>
 <td></td></tr>
-<tr class="passed"><td>6</td><td><b>NSL-29</b></td><td>Lọc danh sách theo Subject có kết quả</td>
-<td class="s">PASSED</td><td>8.2s</td>
+<tr class="passed"><td>14</td><td><b>CGR-14</b></td><td>Sửa tên nhóm thành tên đã tồn tại</td>
+<td class="s">PASSED</td><td>11.4s</td>
 <td></td></tr>
-<tr class="passed"><td>7</td><td><b>NSL-29</b></td><td>Lọc danh sách theo Subject có kết quả</td>
-<td class="s">PASSED</td><td>7.9s</td>
+<tr class="passed"><td>15</td><td><b>CGR-15</b></td><td>Nhóm mặc định NOT LOGGED IN không được xóa</td>
+<td class="s">PASSED</td><td>6.0s</td>
 <td></td></tr>
-<tr class="passed"><td>8</td><td><b>NSL-29</b></td><td>Lọc danh sách theo Subject có kết quả</td>
-<td class="s">PASSED</td><td>8.9s</td>
+<tr class="passed"><td>16</td><td><b>CGR-16</b></td><td>Xóa nhóm - chọn Hủy ở hộp xác nhận</td>
+<td class="s">PASSED</td><td>9.7s</td>
 <td></td></tr>
-<tr class="passed"><td>9</td><td><b>NSL-29</b></td><td>Lọc danh sách theo Subject có kết quả</td>
+<tr class="passed"><td>17</td><td><b>CGR-17</b></td><td>Xóa nhóm - xác nhận xóa</td>
+<td class="s">PASSED</td><td>11.8s</td>
+<td></td></tr>
+<tr class="passed"><td>18</td><td><b>CGR-18</b></td><td>Lọc danh sách theo tên nhóm có kết quả</td>
+<td class="s">PASSED</td><td>6.5s</td>
+<td></td></tr>
+<tr class="passed"><td>19</td><td><b>CGR-19</b></td><td>Lọc danh sách với từ khóa không tồn tại</td>
+<td class="s">PASSED</td><td>6.3s</td>
+<td></td></tr>
+<tr class="passed"><td>20</td><td><b>CGR-20</b></td><td>Thêm nhóm với tên tiếng Việt có dấu</td>
+<td class="s">PASSED</td><td>10.9s</td>
+<td></td></tr>
+<tr class="passed"><td>21</td><td><b>CGR-21</b></td><td>Thêm nhóm với tên chứa thẻ HTML</td>
+<td class="s">PASSED</td><td>10.6s</td>
+<td></td></tr>
+<tr class="passed"><td>22</td><td><b>CGR-22</b></td><td>Thêm nhóm với tên 1 ký tự (giá trị biên dưới)</td>
+<td class="s">PASSED</td><td>10.6s</td>
+<td></td></tr>
+<tr class="passed"><td>23</td><td><b>CGR-23</b></td><td>Thêm nhóm với tên 31 ký tự (sát giá trị biên trên)</td>
+<td class="s">PASSED</td><td>10.8s</td>
+<td></td></tr>
+<tr class="passed"><td>24</td><td><b>CGR-24</b></td><td>Thêm nhóm trùng tên nhưng khác chữ hoa/thường</td>
+<td class="s">PASSED</td><td>6.2s</td>
+<td></td></tr>
+<tr class="passed"><td>25</td><td><b>CGR-25</b></td><td>Nút Reset trên form thêm nhóm</td>
+<td class="s">PASSED</td><td>5.3s</td>
+<td></td></tr>
+<tr class="passed"><td>26</td><td><b>CGR-26</b></td><td>Sửa nhóm rồi bấm Back (không lưu)</td>
+<td class="s">PASSED</td><td>11.3s</td>
+<td></td></tr>
+<tr class="passed"><td>27</td><td><b>CGR-27</b></td><td>Sửa tên nhóm thành 33 ký tự</td>
+<td class="s">PASSED</td><td>10.1s</td>
+<td></td></tr>
+<tr class="passed"><td>28</td><td><b>CGR-28</b></td><td>Nhóm vừa thêm xuất hiện trong form Add New Customer</td>
+<td class="s">PASSED</td><td>5.8s</td>
+<td></td></tr>
+<tr class="passed"><td>29</td><td><b>CGR-29</b></td><td>Lọc danh sách không phân biệt chữ hoa/thường</td>
+<td class="s">PASSED</td><td>6.7s</td>
+<td></td></tr>
+<tr class="passed"><td>30</td><td><b>RVW-1</b></td><td>Kiểm tra hiển thị trang danh sách All Reviews</td>
+<td class="s">PASSED</td><td>4.9s</td>
+<td></td></tr>
+<tr class="passed"><td>31</td><td><b>RVW-2</b></td><td>Kiểm tra hiển thị lưới chọn sản phẩm khi thêm review</td>
+<td class="s">PASSED</td><td>5.4s</td>
+<td></td></tr>
+<tr class="passed"><td>32</td><td><b>RVW-3</b></td><td>Kiểm tra hiển thị form review sau khi chọn sản phẩm</td>
+<td class="s">PASSED</td><td>5.9s</td>
+<td></td></tr>
+<tr class="passed"><td>33</td><td><b>RVW-4</b></td><td>Thêm review với dữ liệu hợp lệ</td>
+<td class="s">PASSED</td><td>9.9s</td>
+<td></td></tr>
+<tr class="passed"><td>34</td><td><b>RVW-5</b></td><td>Thêm review khi để trống Nickname</td>
+<td class="s">PASSED</td><td>5.9s</td>
+<td></td></tr>
+<tr class="passed"><td>35</td><td><b>RVW-6</b></td><td>Thêm review khi để trống Summary of Review</td>
+<td class="s">PASSED</td><td>6.2s</td>
+<td></td></tr>
+<tr class="passed"><td>36</td><td><b>RVW-7</b></td><td>Thêm review khi để trống nội dung Review</td>
+<td class="s">PASSED</td><td>7.2s</td>
+<td></td></tr>
+<tr class="passed"><td>37</td><td><b>RVW-8</b></td><td>Thêm review khi không chọn Visible In</td>
+<td class="s">PASSED</td><td>6.4s</td>
+<td></td></tr>
+<tr class="passed"><td>38</td><td><b>RVW-9</b></td><td>Thêm review với Status = Pending</td>
+<td class="s">PASSED</td><td>12.2s</td>
+<td></td></tr>
+<tr class="passed"><td>39</td><td><b>RVW-10</b></td><td>Bấm nút Back khi đang thêm review</td>
+<td class="s">PASSED</td><td>9.7s</td>
+<td></td></tr>
+<tr class="passed"><td>40</td><td><b>RVW-11</b></td><td>Mở form sửa review từ danh sách</td>
+<td class="s">PASSED</td><td>7.8s</td>
+<td></td></tr>
+<tr class="passed"><td>41</td><td><b>RVW-12</b></td><td>Sửa Summary và nội dung Review</td>
+<td class="s">PASSED</td><td>14.2s</td>
+<td></td></tr>
+<tr class="passed"><td>42</td><td><b>RVW-13</b></td><td>Đổi trạng thái review sang Not Approved</td>
+<td class="s">PASSED</td><td>13.3s</td>
+<td></td></tr>
+<tr class="passed"><td>43</td><td><b>RVW-14</b></td><td>Sửa review nhưng xóa trống Nickname</td>
+<td class="s">PASSED</td><td>10.2s</td>
+<td></td></tr>
+<tr class="passed"><td>44</td><td><b>RVW-15</b></td><td>Xóa review - chọn Cancel ở hộp xác nhận</td>
+<td class="s">PASSED</td><td>10.0s</td>
+<td></td></tr>
+<tr class="passed"><td>45</td><td><b>RVW-16</b></td><td>Xóa review - xác nhận xóa</td>
+<td class="s">PASSED</td><td>18.7s</td>
+<td></td></tr>
+<tr class="passed"><td>46</td><td><b>RVW-17</b></td><td>Cập nhật trạng thái hàng loạt (mass action Update Status)</td>
+<td class="s">PASSED</td><td>12.4s</td>
+<td></td></tr>
+<tr class="passed"><td>47</td><td><b>RVW-18</b></td><td>Xóa hàng loạt (mass action Delete)</td>
+<td class="s">PASSED</td><td>13.7s</td>
+<td></td></tr>
+<tr class="passed"><td>48</td><td><b>RVW-19</b></td><td>Lọc danh sách theo Title có kết quả</td>
+<td class="s">PASSED</td><td>10.2s</td>
+<td></td></tr>
+<tr class="passed"><td>49</td><td><b>RVW-20</b></td><td>Lọc danh sách với từ khóa không tồn tại</td>
+<td class="s">PASSED</td><td>7.3s</td>
+<td></td></tr>
+<tr class="passed"><td>50</td><td><b>RVW-21</b></td><td>Thêm review với Status = Not Approved</td>
+<td class="s">PASSED</td><td>9.7s</td>
+<td></td></tr>
+<tr class="passed"><td>51</td><td><b>RVW-22</b></td><td>Thêm review với Nickname chứa thẻ HTML</td>
+<td class="s">PASSED</td><td>9.2s</td>
+<td></td></tr>
+<tr class="passed"><td>52</td><td><b>RVW-23</b></td><td>Thêm review với nội dung nhiều dòng</td>
+<td class="s">PASSED</td><td>9.8s</td>
+<td></td></tr>
+<tr class="passed"><td>53</td><td><b>RVW-24</b></td><td>Lọc lưới chọn sản phẩm theo tên khi thêm review</td>
+<td class="s">PASSED</td><td>6.8s</td>
+<td></td></tr>
+<tr class="passed"><td>54</td><td><b>RVW-25</b></td><td>Sửa Nickname của review</td>
+<td class="s">PASSED</td><td>13.2s</td>
+<td></td></tr>
+<tr class="passed"><td>55</td><td><b>RVW-26</b></td><td>Sửa review nhưng xóa trống Summary of Review</td>
+<td class="s">PASSED</td><td>9.9s</td>
+<td></td></tr>
+<tr class="passed"><td>56</td><td><b>RVW-27</b></td><td>Sửa review rồi bấm Back (không lưu)</td>
+<td class="s">PASSED</td><td>10.3s</td>
+<td></td></tr>
+<tr class="passed"><td>57</td><td><b>RVW-28</b></td><td>Mass action khi chưa chọn dòng nào</td>
+<td class="s">PASSED</td><td>8.0s</td>
+<td></td></tr>
+<tr class="passed"><td>58</td><td><b>RVW-29</b></td><td>Lọc danh sách theo Status = Pending</td>
+<td class="s">PASSED</td><td>11.8s</td>
+<td></td></tr>
+<tr class="passed"><td>59</td><td><b>NSL-1</b></td><td>Kiểm tra hiển thị trang danh sách Newsletter Templates</td>
+<td class="s">PASSED</td><td>4.4s</td>
+<td></td></tr>
+<tr class="passed"><td>60</td><td><b>NSL-2</b></td><td>Kiểm tra hiển thị form Add New Template</td>
+<td class="s">PASSED</td><td>4.9s</td>
+<td></td></tr>
+<tr class="passed"><td>61</td><td><b>NSL-3</b></td><td>Thêm template với dữ liệu hợp lệ</td>
+<td class="s">PASSED</td><td>13.9s</td>
+<td></td></tr>
+<tr class="passed"><td>62</td><td><b>NSL-4</b></td><td>Thêm template khi để trống Template Name</td>
+<td class="s">PASSED</td><td>10.8s</td>
+<td></td></tr>
+<tr class="passed"><td>63</td><td><b>NSL-5</b></td><td>Thêm template khi để trống Template Subject</td>
+<td class="s">PASSED</td><td>12.5s</td>
+<td></td></tr>
+<tr class="passed"><td>64</td><td><b>NSL-6</b></td><td>Thêm template khi để trống Sender Name</td>
+<td class="s">PASSED</td><td>12.1s</td>
+<td></td></tr>
+<tr class="passed"><td>65</td><td><b>NSL-7</b></td><td>Thêm template khi để trống Sender Email</td>
+<td class="s">PASSED</td><td>11.2s</td>
+<td></td></tr>
+<tr class="passed"><td>66</td><td><b>NSL-8</b></td><td>Thêm template với Sender Email sai định dạng</td>
+<td class="s">PASSED</td><td>11.7s</td>
+<td></td></tr>
+<tr class="passed"><td>67</td><td><b>NSL-9</b></td><td>Thêm template khi để trống Template Content</td>
+<td class="s">PASSED</td><td>10.9s</td>
+<td></td></tr>
+<tr class="passed"><td>68</td><td><b>NSL-10</b></td><td>Bấm nút Back khi đang thêm template</td>
+<td class="s">PASSED</td><td>9.7s</td>
+<td></td></tr>
+<tr class="passed"><td>69</td><td><b>NSL-11</b></td><td>Mở form sửa template từ danh sách</td>
 <td class="s">PASSED</td><td>9.5s</td>
 <td></td></tr>
-<tr class="passed"><td>10</td><td><b>NSL-29</b></td><td>Lọc danh sách theo Subject có kết quả</td>
-<td class="s">PASSED</td><td>7.6s</td>
+<tr class="passed"><td>70</td><td><b>NSL-12</b></td><td>Sửa Template Subject và lưu</td>
+<td class="s">PASSED</td><td>19.3s</td>
+<td></td></tr>
+<tr class="passed"><td>71</td><td><b>NSL-13</b></td><td>Sửa Template Name và Template Content</td>
+<td class="s">PASSED</td><td>29.6s</td>
+<td></td></tr>
+<tr class="passed"><td>72</td><td><b>NSL-14</b></td><td>Sửa template nhưng xóa trống Template Name</td>
+<td class="s">PASSED</td><td>11.3s</td>
+<td></td></tr>
+<tr class="passed"><td>73</td><td><b>NSL-15</b></td><td>Xóa template - chọn Cancel ở hộp xác nhận</td>
+<td class="s">PASSED</td><td>12.0s</td>
+<td></td></tr>
+<tr class="passed"><td>74</td><td><b>NSL-16</b></td><td>Xóa template - xác nhận xóa</td>
+<td class="s">PASSED</td><td>20.5s</td>
+<td></td></tr>
+<tr class="passed"><td>75</td><td><b>NSL-17</b></td><td>Lọc danh sách theo tên template có kết quả</td>
+<td class="s">PASSED</td><td>8.2s</td>
+<td></td></tr>
+<tr class="passed"><td>76</td><td><b>NSL-18</b></td><td>Lọc danh sách với từ khóa không tồn tại</td>
+<td class="s">PASSED</td><td>7.1s</td>
+<td></td></tr>
+<tr class="passed"><td>77</td><td><b>NSL-19</b></td><td>Xem trước (Preview) template</td>
+<td class="s">PASSED</td><td>8.9s</td>
+<td></td></tr>
+<tr class="passed"><td>78</td><td><b>NSL-20</b></td><td>Thêm template với Sender Email thiếu tên miền (shop@)</td>
+<td class="s">PASSED</td><td>12.1s</td>
+<td></td></tr>
+<tr class="passed"><td>79</td><td><b>NSL-21</b></td><td>Thêm template với Sender Email chứa 2 ký tự @ (shop@@example.com)</td>
+<td class="s">PASSED</td><td>12.2s</td>
+<td></td></tr>
+<tr class="passed"><td>80</td><td><b>NSL-22</b></td><td>Thêm template khi Template Name chỉ chứa khoảng trắng</td>
+<td class="s">PASSED</td><td>13.6s</td>
+<td></td></tr>
+<tr class="passed"><td>81</td><td><b>NSL-23</b></td><td>Thêm template với Subject chứa ký tự đặc biệt (&amp; &lt; &gt; %)</td>
+<td class="s">PASSED</td><td>14.0s</td>
+<td></td></tr>
+<tr class="passed"><td>82</td><td><b>NSL-24</b></td><td>Thêm template với Template Content chứa thẻ HTML</td>
+<td class="s">PASSED</td><td>16.3s</td>
+<td></td></tr>
+<tr class="passed"><td>83</td><td><b>NSL-25</b></td><td>Nút Reset trên form thêm template</td>
+<td class="s">PASSED</td><td>7.0s</td>
+<td></td></tr>
+<tr class="passed"><td>84</td><td><b>NSL-26</b></td><td>Sửa Sender Email sang giá trị sai định dạng</td>
+<td class="s">PASSED</td><td>11.7s</td>
+<td></td></tr>
+<tr class="passed"><td>85</td><td><b>NSL-27</b></td><td>Sửa template rồi bấm Back (không lưu)</td>
+<td class="s">PASSED</td><td>11.0s</td>
+<td></td></tr>
+<tr class="passed"><td>86</td><td><b>NSL-28</b></td><td>Lưu template khi không thay đổi dữ liệu</td>
+<td class="s">PASSED</td><td>13.5s</td>
+<td></td></tr>
+<tr class="passed"><td>87</td><td><b>NSL-29</b></td><td>Lọc danh sách theo Subject có kết quả</td>
+<td class="s">PASSED</td><td>9.7s</td>
 <td></td></tr></table></body></html>
