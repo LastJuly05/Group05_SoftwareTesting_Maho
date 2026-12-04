@@ -47,19 +47,19 @@ Website cần tài khoản và quyền truy cập phù hợp để chạy các k
 ```text
 Group05_SoftwareTesting_Maho/
 ├── README.md
-├── cauhinhchaytonghop/                           # Project Katalon Studio tổng hợp cả 5 thành viên (ASM8 & ASM9)
+├── CauHinhTongHopChoScript/                     # Project Katalon Studio tổng hợp cả 5 thành viên (ASM8 & ASM9)
 │   ├── Group05_Maho.prj
 │   ├── Include/scripts/groovy/maho/MahoHelper.groovy
 │   ├── Test Cases/
 │   └── Test Suites/TS_Group05_All.ts
-├── test-cases/                                   # Tài liệu Test Case (.xlsx), README và report của nhóm
+├── test-cases/                                   # Tài liệu Test Case (.xlsx) và README của nhóm
 │   ├── Group05_MahoCommerce/                     # Test case chung của toàn nhóm
 │   ├── Group05_23130270_LuongHoaiSang/
 │   ├── Group05_23130062_NguyenKhanhDinh/
 │   ├── Group05_23130141_NguyenTuanKha/
 │   ├── Group05_23130072_NguyenTanDung/
 │   └── Group05_23130035_DoanHuyCuong/
-└── test-script/                                  # Automation script gốc của từng thành viên
+└── test-script/                                  # Automation script gốc & HTML report của từng thành viên
     ├── Group5_23130270_LuongHoaiSang_Script/     # Katalon Groovy (.groovy)
     ├── Group5_23130035_DoanHuyCuong_Script/      # Groovy ASM7 + Playwright TS (ASM8)
     ├── Group5_23130062_NguyenKhanhDinh_Script/   # Groovy ASM7 + Playwright TS (CN1..CN3)
@@ -69,9 +69,9 @@ Group05_SoftwareTesting_Maho/
 
 Thư mục mỗi thành viên:
 
-- `test-cases/Group05_<MSSV>_<HoTen>/`: File Excel test case (`.xlsx`), `README.md` và HTML report.
-- `test-script/Group5_<MSSV>_<HoTen>_Script/`: Toàn bộ source code script automation (`.groovy`, `.js`, `.ts`, `.py`) của thành viên đó.
-- `cauhinhchaytonghop/`: Bộ tổng hợp chạy chung toàn nhóm trên **Katalon Studio** (`TS_Group05_All`).
+- `test-cases/Group05_<MSSV>_<HoTen>/`: File Excel test case (`.xlsx`) và `README.md`.
+- `test-script/Group5_<MSSV>_<HoTen>_Script/`: Toàn bộ source code script automation (`.groovy`, `.js`, `.ts`, `.py`) và HTML report của thành viên đó.
+- `CauHinhTongHopChoScript/`: Bộ tổng hợp chạy chung toàn nhóm trên **Katalon Studio** (`TS_Group05_All`).
 
 ## Hướng dẫn cài đặt và cấu hình
 
@@ -186,12 +186,12 @@ python -m pytest -v 23130141_NguyenTuanKha_test.py --html=report.html --self-con
 
 ### Lương Hoài Sang
 
-Thư mục: `test-script/Group5_23130270_LuongHoaiSang_Script` (và bản tổng hợp trong `cauhinhchaytonghop/`)
+Thư mục: `test-script/Group5_23130270_LuongHoaiSang_Script` (và bản tổng hợp trong `CauHinhTongHopChoScript/`)
 
 Import các file `.groovy` vào Katalon Studio:
 
 1. Mở Katalon Studio.
-2. Chọn **File → Open Project**, chọn thư mục `cauhinhchaytonghop`.
+2. Chọn **File → Open Project**, chọn thư mục `CauHinhTongHopChoScript`.
 3. Chạy `Test Suites/TS_Group05_All` hoặc `Test Suites/TS_23130270_LuongHoaiSang`.
 
 Các script gốc:
@@ -205,15 +205,15 @@ Các script gốc:
 Thư mục: `test-script/Group5_23130062_NguyenKhanhDinh_Script`
 
 - Script Groovy: `23130062_NguyenKhanhDinh_ASM7.groovy`.
-- Playwright: `CN1.spec.ts`, `CN2.spec.ts`, `CN3.spec.ts` (đã chuyển đổi đầy đủ sang Katalon Groovy trong `cauhinhchaytonghop/`).
+- Playwright: `CN1.spec.ts`, `CN2.spec.ts`, `CN3.spec.ts` (đã chuyển đổi sang Katalon Groovy trong `CauHinhTongHopChoScript/`).
 
 ## Hướng dẫn chạy toàn bộ Test Suite
 
-### Chạy tập trung toàn nhóm bằng Katalon Studio (`cauhinhchaytonghop/`)
+### Chạy tập trung toàn nhóm bằng Katalon Studio (`CauHinhTongHopChoScript/`)
 
-1. Mở **Katalon Studio** → **File → Open Project** → chọn thư mục `cauhinhchaytonghop`.
+1. Mở **Katalon Studio** → **File → Open Project** → chọn thư mục `CauHinhTongHopChoScript`.
 2. Mở `Test Suites/TS_Group05_All` → chọn **Chrome** → bấm **Run**.
-3. Xem kết quả tại `cauhinhchaytonghop/Evidence/LIVE_REPORT.html` và tab **Reports**.
+3. Xem kết quả tại `CauHinhTongHopChoScript/Evidence/LIVE_REPORT.html` và tab **Reports**.
 
 ### Chạy riêng từng công cụ gốc
 
@@ -234,10 +234,10 @@ python -m pytest -v --html=report.html --self-contained-html
 
 Các report hiện có có thể mở trực tiếp bằng trình duyệt:
 
-- `test-cases/Group05_23130072_NguyenTanDung/report.html`
-- `test-cases/Group05_23130072_NguyenTanDung/report-retest.html`
-- `test-cases/Group05_23130141_NguyenTuanKha/report.html`
-- `test-cases/Group05_23130270_LuongHoaiSang/report.html`
+- `test-script/Group5_23130072_NguyenTanDung_Script/report.html`
+- `test-script/Group5_23130072_NguyenTanDung_Script/report-retest.html`
+- `test-script/Group5_23130141_NguyenTuanKha_Script/report.html`
+- `test-script/Group5_23130270_LuongHoaiSang_Script/report.html`
 
 ### Tạo và xem Playwright report
 
