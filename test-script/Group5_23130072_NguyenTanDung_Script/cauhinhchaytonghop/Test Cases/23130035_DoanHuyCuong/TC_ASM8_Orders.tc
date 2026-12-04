@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>23130035 - Doan Huy Cuong - ASM8 (Orders - 27 TCs)</description>
+   <name>TC_ASM8_Orders</name>
+   <tag>Group05,MahoCommerce</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>4ea418af-18af-422b-af06-5867bafc5b93</testCaseGuid>
+</TestCaseEntity>

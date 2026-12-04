@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>23130141 - Nguyen Tuan Kha - ASM8 (Admin &amp; Customers - 15 TCs)</description>
+   <name>TC_ASM8_Customers</name>
+   <tag>Group05,MahoCommerce</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>e2eadcb5-06a1-4fb8-bafc-0b477d070984</testCaseGuid>
+</TestCaseEntity>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>23130062 - Nguyen Khanh Dinh - ASM8 CN3 (Gift Cards - 30 TCs)</description>
+   <name>TC_ASM8_GiftCards</name>
+   <tag>Group05,MahoCommerce</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>7c9a3f11-88a2-4d30-9f05-c00000000013</testCaseGuid>
+</TestCaseEntity>
+

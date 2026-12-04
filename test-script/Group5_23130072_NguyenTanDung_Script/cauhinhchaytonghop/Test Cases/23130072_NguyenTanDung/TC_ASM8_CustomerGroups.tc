@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>23130072 - Nguyen Tan Dung - ASM8 (Customer Groups - 29 TCs)</description>
+   <name>TC_ASM8_CustomerGroups</name>
+   <tag>Group05,MahoCommerce</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>9f6694d1-4976-4b3c-9e13-ad05e598efea</testCaseGuid>
+</TestCaseEntity>

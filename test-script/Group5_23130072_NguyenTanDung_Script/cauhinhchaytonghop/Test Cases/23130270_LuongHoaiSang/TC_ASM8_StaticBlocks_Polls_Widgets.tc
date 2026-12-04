@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>23130270 - Luong Hoai Sang - ASM8 (Static Blocks, Polls, Widgets - 60 TCs)</description>
+   <name>TC_ASM8_StaticBlocks_Polls_Widgets</name>
+   <tag>Group05,MahoCommerce</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>ef9b6527-a2ab-4e24-bd61-0c0063458e80</testCaseGuid>
+</TestCaseEntity>

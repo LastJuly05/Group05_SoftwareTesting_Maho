@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>23130062 - Nguyen Khanh Dinh - ASM8 CN2 (Search Terms - 30 TCs)</description>
+   <name>TC_ASM8_SearchTerms</name>
+   <tag>Group05,MahoCommerce</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>ed48beef-bbb3-40fa-92a0-36d17722d44d</testCaseGuid>
+</TestCaseEntity>

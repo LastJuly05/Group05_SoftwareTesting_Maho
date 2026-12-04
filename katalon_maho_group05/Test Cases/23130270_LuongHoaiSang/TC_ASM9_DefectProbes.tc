@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>23130270 - Luong Hoai Sang - ASM9 (Defect Probes - 24 TCs)</description>
+   <name>TC_ASM9_DefectProbes</name>
+   <tag>Group05,MahoCommerce</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>4a843f3f-b93c-4452-a941-ac4d2ab65d01</testCaseGuid>
+</TestCaseEntity>
